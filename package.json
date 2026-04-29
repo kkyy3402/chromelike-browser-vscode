@@ -1,0 +1,105 @@
+{
+  "name": "chromelike-browser",
+  "displayName": "Chromelike Browser",
+  "description": "A Chrome-like development browser for VS Code with localhost proxying, bookmarks, auto-reload, console logs, network tracing, DOM inspection, and cookie tooling.",
+  "version": "0.0.42",
+  "publisher": "gangyeol-kim",
+  "author": {
+    "name": "Gangyeol Kim"
+  },
+  "icon": "media/thumbs-up-icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:localhostBrowser.open",
+    "onView:localhostBrowser.view"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "localhostBrowser.open",
+        "title": "Chromelike Browser: Open"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "localhostBrowser",
+          "title": "Chromelike Browser",
+          "icon": "media/thumbs-up.svg"
+        }
+      ]
+    },
+    "views": {
+      "localhostBrowser": [
+        {
+          "type": "webview",
+          "id": "localhostBrowser.view",
+          "name": "Browser"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Chromelike Browser",
+      "properties": {
+        "localhostBrowser.url": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "URL to open in the Chromelike Browser webview."
+        },
+        "localhostBrowser.autoReload": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically reload Chromelike Browser when watched workspace files change."
+        },
+        "localhostBrowser.autoReloadLocalOnly": {
+          "type": "boolean",
+          "default": true,
+          "description": "Only auto-reload when the current browser URL is localhost or another loopback address."
+        },
+        "localhostBrowser.autoReloadDebounceMs": {
+          "type": "number",
+          "default": 300,
+          "minimum": 0,
+          "description": "Delay in milliseconds before auto-reloading after a watched file changes."
+        },
+        "localhostBrowser.autoReloadGlobs": {
+          "type": "array",
+          "default": [
+            "app/**/*.{js,jsx,ts,tsx,css,scss,sass,less,md,mdx,json}",
+            "pages/**/*.{js,jsx,ts,tsx,css,scss,sass,less,md,mdx,json}",
+            "src/**/*.{js,jsx,ts,tsx,css,scss,sass,less,md,mdx,json}",
+            "components/**/*.{js,jsx,ts,tsx,css,scss,sass,less,md,mdx,json}",
+            "styles/**/*.{css,scss,sass,less}",
+            "public/**/*"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Workspace glob patterns that trigger browser auto-reload."
+        },
+        "localhostBrowser.useLocalProxy": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open localhost pages through a VS Code-managed loopback proxy that removes iframe-blocking headers."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "build": "npm run compile",
+    "package": "npm run compile && mkdir -p dist && vsce package --no-dependencies --out dist/chromelike-browser-${npm_package_version}.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.5.4"
+  }
+}
